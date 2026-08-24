@@ -1,14 +1,14 @@
-// Bell schedule: first period starts 08:20, each period is 45 minutes.
+// Bell schedule: first period starts 08:45, each period is 45 minutes.
 // Gaps between periods are breaks (20 / 45 / 10 minutes), handled in utils/time.js
 export const PERIOD_TIMES = [
-  { period: 1, start: '08:20', end: '09:05' },
-  { period: 2, start: '09:05', end: '09:50' },
-  { period: 3, start: '10:10', end: '10:55' },
-  { period: 4, start: '10:55', end: '11:40' },
-  { period: 5, start: '12:25', end: '13:10' },
-  { period: 6, start: '13:10', end: '13:55' },
-  { period: 7, start: '14:05', end: '14:50' },
-  { period: 8, start: '14:50', end: '15:35' },
+  { period: 1, start: '08:45', end: '09:30' },
+  { period: 2, start: '09:30', end: '10:15' },
+  { period: 3, start: '10:35', end: '11:20' },
+  { period: 4, start: '11:20', end: '12:05' },
+  { period: 5, start: '12:50', end: '13:35' },
+  { period: 6, start: '13:35', end: '14:20' },
+  { period: 7, start: '14:30', end: '15:15' },
+  { period: 8, start: '15:15', end: '16:00' },
 ]
 
 export const DAY_ORDER = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัส', 'ศุกร์']

@@ -22,7 +22,8 @@ export default function ScheduleSection({ bkk, status }) {
         <p className="section__eyebrow section__eyebrow--yellow">ภาคเรียนที่ 1 · ปีการศึกษา 2569</p>
         <h2 className="section__title">ตารางเรียน ม.5/2</h2>
         <p className="section__lead">
-          เริ่มคาบแรก 08:20 น. · คาบละ 45 นาที · พัก 20 นาทีหลังคาบ 2 · พักเที่ยง 45 นาทีหลังคาบ 4 · พัก 10 นาทีหลังคาบ 6
+          เริ่มคาบแรก {PERIOD_TIMES[0].start} น. · คาบละ 45 นาที · พัก 20 นาทีหลังคาบ 2 · พักเที่ยง 45 นาทีหลังคาบ 4 · พัก 10
+          นาทีหลังคาบ 6
         </p>
       </div>
 
