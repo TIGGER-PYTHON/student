@@ -26,7 +26,7 @@ npm run dev
 | ต้องการแก้ | ไฟล์ |
 | --- | --- |
 | วิชา/ตารางเรียนแต่ละวัน | `src/data/schedule.js` |
-| เวลาคาบ/เวลาพัก | `src/data/schedule.js` (`PERIOD_TIMES`) และ `src/utils/time.js` (`BREAK_LABEL_AFTER_PERIOD`) |
+| เวลาคาบ/เวลาพัก (แยกตาม จ./อ./ศ., พุธ, พฤหัสบดี) | `src/data/schedule.js` (`BELL_SCHEDULES`) |
 | ตารางออกกำลังกาย | `src/data/workout.js` |
 | เมนูอาหารแนะนำ | `src/data/meals.js` |
 

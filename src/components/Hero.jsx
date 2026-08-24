@@ -1,8 +1,9 @@
 import { formatBangkokDateThai } from '../utils/time.js'
-import { PERIOD_TIMES } from '../data/schedule.js'
+import { BELL_SCHEDULES } from '../data/schedule.js'
 
 const pad2 = (n) => String(n).padStart(2, '0')
-const FIRST_PERIOD_START = PERIOD_TIMES[0]?.start ?? '08:45'
+// Period 1 starts at the same time (08:30) on every day type, so any schedule works here.
+const FIRST_PERIOD_START = BELL_SCHEDULES.mtf[0]?.start ?? '08:30'
 
 function StatusPill({ status, currentSubject, nextSubject }) {
   let emoji = '🔔'

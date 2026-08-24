@@ -434,6 +434,90 @@ tr.is-today td.timetable__cell {
 }
 
 /* ============================================================
+   Bell-time reference tables (per day-type: Mon/Tue/Fri, Wed, Thu)
+   ============================================================ */
+.bell-tables {
+  margin-top: 28px;
+}
+
+.bell-tables__intro {
+  margin-bottom: 12px;
+}
+
+.bell-tables__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.bell-table {
+  background: var(--board-dark);
+  border: 1px solid var(--board-line);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.bell-table.is-today {
+  border-color: var(--chalk-yellow);
+  box-shadow: 0 0 0 1px var(--chalk-yellow);
+}
+
+.bell-table__title {
+  font-weight: 700;
+  font-size: 0.86rem;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bell-table__today-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--chalk-yellow-ink);
+  background: var(--chalk-yellow);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+.bell-table__grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.bell-table__grid th,
+.bell-table__grid td {
+  padding: 5px 0;
+  text-align: left;
+  font-weight: 400;
+}
+
+.bell-table__grid th {
+  color: var(--chalk-dim);
+  white-space: nowrap;
+  padding-right: 10px;
+}
+
+.bell-table__grid td {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--chalk);
+  text-align: right;
+}
+
+.bell-table__grid tr.is-break th,
+.bell-table__grid tr.is-break td {
+  color: var(--chalk-coral);
+}
+
+.bell-table__grid tr:not(:last-child) th,
+.bell-table__grid tr:not(:last-child) td {
+  border-bottom: 1px dashed var(--board-line-soft);
+}
+
+/* ============================================================
    Study section — weekly chips + countdown timer
    ============================================================ */
 .study-chip-row {

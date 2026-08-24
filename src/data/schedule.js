@@ -1,17 +1,54 @@
-// Bell schedule: first period starts 08:45, each period is 45 minutes.
-// Gaps between periods are breaks (20 / 45 / 10 minutes), handled in utils/time.js
-export const PERIOD_TIMES = [
-  { period: 1, start: '08:45', end: '09:30' },
-  { period: 2, start: '09:30', end: '10:15' },
-  { period: 3, start: '10:35', end: '11:20' },
-  { period: 4, start: '11:20', end: '12:05' },
-  { period: 5, start: '12:50', end: '13:35' },
-  { period: 6, start: '13:35', end: '14:20' },
-  { period: 7, start: '14:30', end: '15:15' },
-  { period: 8, start: '15:15', end: '16:00' },
-]
+// เวลาคาบเรียนจริงของโรงเรียน — ต่างกันตามประเภทวัน (ไม่ใช่คาบละ 45 นาทีเท่ากันหมด)
+//   mtf = วันจันทร์ / อังคาร / ศุกร์
+//   wed = วันพุธ
+//   thu = วันพฤหัสบดี (กรณีไม่มีเรียน รด. — มีแค่คาบ 1-4 ช่วงเช้า)
+// หมายเหตุ: วันพฤหัสบดีที่มีเรียน รด. เวลาคาบ 2-4 และเวลาพักเที่ยงจะขยับเร็วขึ้นเล็กน้อย
+// (แยกกลุ่มนักเรียนชาย/หญิงที่เรียน-ไม่เรียน รด.) ไฟล์นี้ใช้เวอร์ชัน "ไม่มีเรียน รด." เป็นค่าเริ่มต้น
+export const BELL_SCHEDULES = {
+  mtf: [
+    { period: 1, start: '08:30', end: '09:20' },
+    { period: 2, start: '09:45', end: '10:35' },
+    { period: 3, start: '10:35', end: '11:25' },
+    { period: 4, start: '12:10', end: '13:00' },
+    { period: 5, start: '13:00', end: '13:50' },
+    { period: 6, start: '13:50', end: '14:40' },
+    { period: 7, start: '14:50', end: '15:40' },
+    { period: 8, start: '15:40', end: '16:30' },
+  ],
+  wed: [
+    { period: 1, start: '08:30', end: '09:20' },
+    { period: 2, start: '09:20', end: '10:10' },
+    { period: 3, start: '10:35', end: '11:25' },
+    { period: 4, start: '11:25', end: '12:15' },
+    { period: 5, start: '13:00', end: '13:50' },
+    { period: 6, start: '13:50', end: '14:40' },
+    { period: 7, start: '14:50', end: '15:40' },
+    { period: 8, start: '15:40', end: '16:30' },
+  ],
+  thu: [
+    { period: 1, start: '08:30', end: '09:20' },
+    { period: 2, start: '09:45', end: '10:35' },
+    { period: 3, start: '10:35', end: '11:25' },
+    { period: 4, start: '11:25', end: '12:15' },
+  ],
+}
 
 export const DAY_ORDER = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัส', 'ศุกร์']
+
+// วัน (ภาษาไทย) -> ประเภทตารางเวลาคาบเรียนที่ใช้
+export const DAY_TO_BELL_KEY = {
+  จันทร์: 'mtf',
+  อังคาร: 'mtf',
+  พุธ: 'wed',
+  พฤหัส: 'thu',
+  ศุกร์: 'mtf',
+}
+
+export const BELL_KEY_LABEL = {
+  mtf: 'วันจันทร์ · อังคาร · ศุกร์',
+  wed: 'วันพุธ',
+  thu: 'วันพฤหัสบดี (ไม่มีเรียน รด.)',
+}
 
 // ตารางเรียนชั้น ม.5/2 ภาคเรียนที่ 1 ปีการศึกษา 2569
 export const SCHEDULE = {

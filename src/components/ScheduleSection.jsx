@@ -1,5 +1,5 @@
-import { DAY_ORDER, PERIOD_TIMES, SCHEDULE } from '../data/schedule.js'
-import { DAY_MAP } from '../utils/time.js'
+import { DAY_ORDER, SCHEDULE, BELL_SCHEDULES, BELL_KEY_LABEL, DAY_TO_BELL_KEY } from '../data/schedule.js'
+import { DAY_MAP, SEGMENTS_BY_DAY } from '../utils/time.js'
 
 function buildRowCells(periods) {
   const cells = []
@@ -13,8 +13,36 @@ function buildRowCells(periods) {
   return cells
 }
 
+const pad2 = (n) => String(n).padStart(2, '0')
+const minutesToHHMM = (total) => `${pad2(Math.floor(total / 60))}:${pad2(total % 60)}`
+
+function BellTimeTable({ bellKey, isToday }) {
+  const segments = SEGMENTS_BY_DAY[bellKey]
+  return (
+    <div className={`bell-table${isToday ? ' is-today' : ''}`}>
+      <p className="bell-table__title">
+        {BELL_KEY_LABEL[bellKey]}
+        {isToday && <span className="bell-table__today-tag">ใช้วันนี้</span>}
+      </p>
+      <table className="bell-table__grid">
+        <tbody>
+          {segments.map((seg, i) => (
+            <tr key={i} className={seg.type === 'break' ? 'is-break' : ''}>
+              <th scope="row">{seg.type === 'break' ? seg.label : `คาบที่ ${seg.period}`}</th>
+              <td>
+                {minutesToHHMM(seg.start)}–{minutesToHHMM(seg.end)} น.
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export default function ScheduleSection({ bkk, status }) {
   const todayKey = DAY_MAP[bkk.weekdayShort]
+  const todayBellKey = DAY_TO_BELL_KEY[todayKey]
 
   return (
     <section id="schedule" className="section section--schedule">
@@ -22,8 +50,7 @@ export default function ScheduleSection({ bkk, status }) {
         <p className="section__eyebrow section__eyebrow--yellow">ภาคเรียนที่ 1 · ปีการศึกษา 2569</p>
         <h2 className="section__title">ตารางเรียน ม.5/2</h2>
         <p className="section__lead">
-          เริ่มคาบแรก {PERIOD_TIMES[0].start} น. · คาบละ 45 นาที · พัก 20 นาทีหลังคาบ 2 · พักเที่ยง 45 นาทีหลังคาบ 4 · พัก 10
-          นาทีหลังคาบ 6
+          เวลาคาบเรียนไม่เท่ากันทุกวัน — วันจันทร์/อังคาร/ศุกร์, วันพุธ และวันพฤหัสบดี มีช่วงพักคนละช่วง ดูเวลาละเอียดแต่ละวันได้ด้านล่างตาราง
         </p>
       </div>
 
@@ -32,12 +59,9 @@ export default function ScheduleSection({ bkk, status }) {
           <thead>
             <tr>
               <th className="timetable__corner">วัน / คาบ</th>
-              {PERIOD_TIMES.map((p) => (
-                <th key={p.period} className="timetable__period-head">
-                  <span className="timetable__period-num">คาบ {p.period}</span>
-                  <span className="timetable__period-time">
-                    {p.start}-{p.end}
-                  </span>
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((p) => (
+                <th key={p} className="timetable__period-head">
+                  <span className="timetable__period-num">คาบ {p}</span>
                 </th>
               ))}
             </tr>
@@ -77,6 +101,15 @@ export default function ScheduleSection({ bkk, status }) {
         </table>
       </div>
       <p className="section__caption">แถบไฮไลต์สีเหลือง = คาบเรียนที่กำลังดำเนินอยู่ตอนนี้</p>
+
+      <div className="bell-tables">
+        <p className="section__caption bell-tables__intro">เวลาคาบเรียนละเอียดของแต่ละวัน</p>
+        <div className="bell-tables__grid">
+          {Object.keys(BELL_SCHEDULES).map((key) => (
+            <BellTimeTable key={key} bellKey={key} isToday={key === todayBellKey} />
+          ))}
+        </div>
+      </div>
     </section>
   )
 }

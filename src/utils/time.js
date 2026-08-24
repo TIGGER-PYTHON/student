@@ -1,4 +1,4 @@
-import { PERIOD_TIMES } from '../data/schedule.js'
+import { BELL_SCHEDULES, DAY_TO_BELL_KEY } from '../data/schedule.js'
 
 export const TIMEZONE = 'Asia/Bangkok'
 
@@ -78,21 +78,21 @@ export function formatBangkokDateThai(date = new Date()) {
   }
 }
 
-// Build the full daily timeline: classes from PERIOD_TIMES plus the breaks in between.
-const BREAK_LABEL_AFTER_PERIOD = { 2: 'พักเบรก', 4: 'พักเที่ยง', 6: 'พักเบรก' }
-
-export const SEGMENTS = (() => {
+// Build the full daily timeline for one bell schedule: classes plus the breaks
+// that fall in the gaps between periods. Break length varies (10-45 min); we
+// label anything 40+ minutes as lunch and anything shorter as a short break.
+function buildSegments(periods) {
   const segs = []
-  PERIOD_TIMES.forEach((p, idx) => {
+  periods.forEach((p, idx) => {
     segs.push({ type: 'class', period: p.period, start: toMinutes(p.start), end: toMinutes(p.end) })
-    const nextP = PERIOD_TIMES[idx + 1]
+    const nextP = periods[idx + 1]
     if (nextP) {
       const end = toMinutes(p.end)
       const nextStart = toMinutes(nextP.start)
       if (nextStart > end) {
         segs.push({
           type: 'break',
-          label: BREAK_LABEL_AFTER_PERIOD[p.period] || 'พัก',
+          label: nextStart - end >= 40 ? 'พักเที่ยง' : 'พักเบรก',
           start: end,
           end: nextStart,
         })
@@ -100,7 +100,16 @@ export const SEGMENTS = (() => {
     }
   })
   return segs
-})()
+}
+
+export const SEGMENTS_BY_DAY = Object.fromEntries(
+  Object.entries(BELL_SCHEDULES).map(([key, periods]) => [key, buildSegments(periods)])
+)
+
+function getSegmentsForWeekday(weekdayShort) {
+  const bellKey = DAY_TO_BELL_KEY[DAY_MAP[weekdayShort]]
+  return SEGMENTS_BY_DAY[bellKey] || []
+}
 
 /**
  * Figure out what's happening right now on the school bell schedule.
@@ -111,9 +120,13 @@ export function getScheduleStatus(bkk) {
   if (!SCHOOL_DAYS.includes(bkk.weekdayShort)) {
     return { kind: 'weekend' }
   }
+  const segments = getSegmentsForWeekday(bkk.weekdayShort)
+  if (!segments.length) {
+    return { kind: 'after' }
+  }
   const t = bkk.minutesSinceMidnight
-  const first = SEGMENTS[0]
-  const last = SEGMENTS[SEGMENTS.length - 1]
+  const first = segments[0]
+  const last = segments[segments.length - 1]
 
   if (t < first.start) {
     return { kind: 'before', minutesToStart: first.start - t }
@@ -121,10 +134,10 @@ export function getScheduleStatus(bkk) {
   if (t >= last.end) {
     return { kind: 'after' }
   }
-  for (let i = 0; i < SEGMENTS.length; i++) {
-    const seg = SEGMENTS[i]
+  for (let i = 0; i < segments.length; i++) {
+    const seg = segments[i]
     if (t >= seg.start && t < seg.end) {
-      const next = SEGMENTS[i + 1]
+      const next = segments[i + 1]
       return {
         kind: seg.type,
         period: seg.period,
